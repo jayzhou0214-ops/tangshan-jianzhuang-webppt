@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>唐山尖庄终端开瓶分析</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main id="app">
+      <section class="cover" id="cover" aria-label="唐山尖庄终端开瓶分析">
+        <div class="cover-visual" aria-hidden="true">
+          <div class="glow glow-gold"></div>
+          <div class="glow glow-jade"></div>
+          <div class="city-grid"></div>
+          <div class="bottle-shape"></div>
+          <div class="signal-rings"></div>
+        </div>
+        <div class="cover-content">
+          <p class="eyebrow">Tangshan Terminal Intelligence</p>
+          <button class="cover-title" id="enterDeck" type="button">
+            唐山尖庄终端开瓶分析
+          </button>
+          <div class="cover-metrics" id="coverMetrics"></div>
+        </div>
+      </section>
+
+      <section class="deck" id="deck" aria-label="网页版PPT">
+        <header class="deck-header">
+          <button class="brand-mark" type="button" data-go="cover">尖庄</button>
+          <nav class="slide-nav" aria-label="页面导航">
+            <button class="nav-pill is-active" data-slide="overview" type="button">总览</button>
+            <button class="nav-pill" data-slide="districts" type="button">区县</button>
+            <button class="nav-pill" data-slide="ranking" type="button">排名</button>
+            <button class="nav-pill" data-slide="detail" type="button">终端</button>
+            <button class="nav-pill" data-slide="all" type="button">全量</button>
+          </nav>
+          <div class="header-stat" id="headerStat"></div>
+        </header>
+
+        <section class="slide is-active" id="slide-overview" data-slide="overview">
+          <div class="slide-heading">
+            <p class="eyebrow">Market Overview</p>
+            <h1>全市终端进货与开瓶总览</h1>
+          </div>
+          <div class="kpi-grid" id="overviewKpis"></div>
+          <div class="overview-layout">
+            <article class="panel primary-panel">
+              <div class="panel-head">
+                <span>终端分类结构</span>
+                <strong id="categoryTotal"></strong>
+              </div>
+              <div class="composition">
+                <div class="donut" id="categoryDonut"></div>
+                <div class="legend" id="categoryLegend"></div>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <span>区县开瓶热度</span>
+                <strong>TOP 8</strong>
+              </div>
+              <div class="rank-chart" id="hotDistrictChart"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="slide" id="slide-districts" data-slide="districts">
+          <div class="slide-heading">
+            <p class="eyebrow">County Portfolio</p>
+            <h1>14 个区县终端表现对比</h1>
+          </div>
+          <div class="district-layout">
+            <article class="panel">
+              <div class="panel-head">
+                <span>区县终端规模</span>
+                <strong>终端数</strong>
+              </div>
+              <div class="rank-chart tall" id="districtTerminalChart"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <span>进货与开瓶覆盖</span>
+                <strong>覆盖率</strong>
+              </div>
+              <div class="coverage-grid" id="districtCoverage"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="slide" id="slide-ranking" data-slide="ranking">
+          <div class="slide-heading">
+            <p class="eyebrow">Terminal Ranking</p>
+            <h1>进货与开瓶核心排名</h1>
+          </div>
+          <div class="ranking-tabs" role="tablist">
+            <button class="metric-tab is-active" type="button" data-ranking="purchase">进货件数</button>
+            <button class="metric-tab" type="button" data-ranking="opening">开瓶抽奖量</button>
+            <button class="metric-tab" type="button" data-ranking="people">开瓶人数</button>
+          </div>
+          <div class="ranking-grid">
+            <article class="panel spotlight-rank">
+              <div class="panel-head">
+                <span id="rankingTitle">进货件数 TOP 15</span>
+                <strong id="rankingUnit"></strong>
+              </div>
+              <div class="rank-list" id="rankingList"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <span>区县贡献</span>
+                <strong id="rankingDistrictLabel"></strong>
+              </div>
+              <div class="rank-chart tall" id="rankingDistrictChart"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="slide" id="slide-detail" data-slide="detail">
+          <div class="slide-heading compact-heading">
+            <p class="eyebrow">County Detail</p>
+            <h1 id="detailTitle">区县终端明细</h1>
+          </div>
+          <div class="district-selector" id="districtSelector"></div>
+          <div class="detail-layout">
+            <aside class="detail-side">
+              <div class="mini-kpis" id="detailKpis"></div>
+              <article class="panel flush-panel">
+                <div class="panel-head">
+                  <span>区县终端结构</span>
+                  <strong id="detailTotal"></strong>
+                </div>
+                <div class="stacked-card" id="detailStack"></div>
+              </article>
+            </aside>
+            <article class="panel terminal-panel">
+              <div class="table-tools">
+                <div>
+                  <span class="table-title" id="districtTableTitle"></span>
+                  <span class="table-count" id="districtTableCount"></span>
+                </div>
+                <input id="districtSearch" type="search" placeholder="搜索终端名称或编码" />
+              </div>
+              <div class="table-wrap large-table">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>终端名称</th>
+                      <th>编码</th>
+                      <th>进货件数</th>
+                      <th>开瓶抽奖量</th>
+                      <th>开瓶人数</th>
+                      <th>分类</th>
+                    </tr>
+                  </thead>
+                  <tbody id="districtTableBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="slide" id="slide-all" data-slide="all">
+          <div class="slide-heading compact-heading">
+            <p class="eyebrow">All Terminals</p>
+            <h1>全量终端检索</h1>
+          </div>
+          <article class="panel all-terminal-panel">
+            <div class="all-tools">
+              <input id="globalSearch" type="search" placeholder="搜索终端名称、编码、区县" />
+              <select id="globalDistrict" aria-label="区县筛选"></select>
+              <select id="globalCategory" aria-label="分类筛选"></select>
+              <select id="globalSort" aria-label="排序">
+                <option value="openingQty">按开瓶抽奖量</option>
+                <option value="purchaseCases">按进货件数</option>
+                <option value="openingPeople">按开瓶人数</option>
+                <option value="name">按终端名称</option>
+              </select>
+            </div>
+            <div class="table-meta">
+              <span id="globalCount"></span>
+              <div class="pager">
+                <button id="prevPage" type="button" aria-label="上一页">‹</button>
+                <span id="pageInfo"></span>
+                <button id="nextPage" type="button" aria-label="下一页">›</button>
+              </div>
+            </div>
+            <div class="table-wrap all-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>区县</th>
+                    <th>终端名称</th>
+                    <th>编码</th>
+                    <th>进货金额</th>
+                    <th>进货件数</th>
+                    <th>开瓶抽奖量</th>
+                    <th>开瓶人数</th>
+                    <th>分类</th>
+                  </tr>
+                </thead>
+                <tbody id="globalTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
